@@ -1,0 +1,32 @@
+{
+  "name": "ai-video-studio-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 1 backend for the AI video generation MVP: projects, scenes, credits, async generation, Supabase storage.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "sql:apply": "tsx scripts/apply-sql.ts",
+    "test:e2e": "tsx tests/01-e2e.ts",
+    "test:concurrency": "tsx tests/02-concurrency.ts",
+    "test:restore": "tsx tests/03-failure-restore.ts",
+    "test:enhancer": "tsx tests/04-enhancer.ts",
+    "test:sequence": "tsx tests/05-sequence.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.58.0",
+    "@types/multer": "^2.3.0",
+    "dotenv": "^17.0.0",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.7.0"
+  }
+}

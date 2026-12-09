@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ai-video-studio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: VIDEO_PROVIDER
+        value: mock
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: GENERATION_CONCURRENCY
+        value: "1"
+      - key: MOCK_RENDER_DELAY_MS
+        value: "0"

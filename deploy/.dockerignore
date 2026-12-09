@@ -1,0 +1,6 @@
+node_modules
+web
+.env
+.git
+tests
+EVIDENCE.md
