@@ -6,14 +6,15 @@
   "description": "Phase 1 backend for the AI video generation MVP: projects, scenes, credits, async generation, Supabase storage.",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
     "sql:apply": "tsx scripts/apply-sql.ts",
     "test:e2e": "tsx tests/01-e2e.ts",
     "test:concurrency": "tsx tests/02-concurrency.ts",
     "test:restore": "tsx tests/03-failure-restore.ts",
     "test:enhancer": "tsx tests/04-enhancer.ts",
-    "test:sequence": "tsx tests/05-sequence.ts"
+    "test:sequence": "tsx tests/05-sequence.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.58.0",
