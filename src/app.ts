@@ -9,7 +9,7 @@ import { creditsRouter } from './routes/credits.js';
 import { jobsRouter } from './routes/jobs.js';
 import { projectsRouter } from './routes/projects.js';
 import { scenesRouter } from './routes/scenes.js';
-import { providerNames } from './providers/index.js';
+import { configuredProviderNames, providerNames } from './providers/index.js';
 import { enhancer } from './services/prompt-enhancer.js';
 
 export function createApp() {
@@ -36,6 +36,7 @@ export function createApp() {
       ok: true,
       provider: config.VIDEO_PROVIDER,
       providers: providerNames(),
+      providersReady: configuredProviderNames(),
       // Which prompt enhancer is actually running, so the live service can be
       // checked from outside without reading logs.
       promptEnhancer: enhancer.name,

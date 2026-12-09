@@ -14,7 +14,8 @@
     "test:restore": "tsx tests/03-failure-restore.ts",
     "test:enhancer": "tsx tests/04-enhancer.ts",
     "test:sequence": "tsx tests/05-sequence.ts",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:providers": "tsx tests/06-providers.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.58.0",

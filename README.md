@@ -176,3 +176,37 @@ rule-based enhancer, so a half-configured environment still generates.
 Tests, no key and no network: `npm run test:enhancer` injects a fake fetch and
 asserts the request shape (key in header, idea and bible in the body), the
 parsing, the `translationPending: false` result, and both fallback paths.
+
+## Video engines
+
+The generation service talks to one interface (`src/providers/types.ts`), so an
+engine is chosen with `VIDEO_PROVIDER` and nothing else in the app changes.
+
+| `VIDEO_PROVIDER` | Engine | Needs | Reference stills |
+| --- | --- | --- | --- |
+| `mock` (default) | local FFmpeg encoder, labelled MOCK on every frame | nothing | yes |
+| `fal` | fal.ai queue (Kling, Veo, Hailuo...) | `FAL_KEY` | yes, sent as a data URI |
+| `replicate` | Replicate predictions | `REPLICATE_API_TOKEN` | yes, sent as a data URI |
+| `huggingface` | Hugging Face Inference API | `HF_TOKEN` | no, declared unsupported |
+
+| Variable | Meaning |
+| --- | --- |
+| `FAL_KEY` | fal.ai key, sent as `Authorization: Key ...` |
+| `FAL_MODEL` | queue model path, default `fal-ai/kling-video/v2/master/text-to-video` |
+| `REPLICATE_API_TOKEN` | Replicate token, sent as a bearer |
+| `REPLICATE_MODEL` | `owner/name`, default `minimax/video-01` |
+| `HF_TOKEN` | Hugging Face token, sent as a bearer |
+| `HF_MODEL` | model id, default `Lightricks/LTX-Video` |
+| `PROVIDER_TIMEOUT_MS` | per HTTP call, default 120000 |
+| `PROVIDER_POLL_INTERVAL_MS` | how often a queued engine job is polled, default 5000 |
+| `PROVIDER_POLL_TIMEOUT_MS` | total wait for one job, default 600000 |
+
+An engine whose key is missing refuses the job with `PROVIDER_NOT_CONFIGURED`
+and the credit is restored; it never quietly generates on a different engine.
+Every finished file is read back with ffprobe before it is accepted, so the
+duration and dimensions stored on the job are measured, not assumed.
+`/healthz` reports `providers` (registered) and `providersReady` (configured).
+
+Tests, no key and no network: `npm run test:providers` drives all three real
+engines through an injected fetch and asserts the request each one sends, the
+polling loop, the download-and-measure step, and every failure path.
